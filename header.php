@@ -11,10 +11,8 @@
         </div>
 
         <div class="nav-links">
-            <?php
             <a href="Login.php">Login</a>
             <a href="register.php">Register</a>
-            <?php
         </div>
     </nav>
 </header>
