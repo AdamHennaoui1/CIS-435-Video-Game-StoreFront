@@ -2,12 +2,14 @@
 <!-- Connect to our database -->
  
  <?php
-require_once 'database/connection.php';
-$success = isset($_GET['success']) && $_GET['success'] == 1;
 
 session_start();
-
-// Connect to our database
+if(!isset($_SESSION['user_id'] )) {
+    include 'header.php';
+    echo "<main><p>Register or log in to see your profile.</p>
+    <a href='register.php'>Register</a> or <a 'href=login.php'>log in</a></main>";
+    exit;
+}
 require_once 'database/connection.php';
 
 // Make sure the user is logged in

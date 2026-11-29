@@ -1,6 +1,12 @@
 
 <?php
 session_start();
+if(!isset($_SESSION['user_if'] )) {
+    include 'header.php';
+    echo "<main><p>Register or log in to see your profile.</p>
+    <a href='register.php'>Register</a> or <a href=login.php'>log in</a></main>";
+    exit;
+}
 require_once 'database/connection.php';
 
 // Make sure the user is logged in
