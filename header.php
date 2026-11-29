@@ -10,5 +10,10 @@
             <a href="library.php">My Library</a>
             <a href="profile.php">Profile</a>
         </div>
+
+        <div class="nav-links">
+            <a href="Login.php">Login</a>
+            <a href="register.php">Register</a>
+        </div>
     </nav>
 </header>
