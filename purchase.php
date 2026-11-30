@@ -27,9 +27,13 @@ if ($stmt->fetch()) {
     exit;
 }
 try {
-$stmt = $db->prepare("INSERT INTO purchases (user_id, game_id) VALUES (?, ?)");
- ($stmt->execute([$user_id, $game_id]));
-    echo "Purchase successful! You now own " . htmlspecialchars($game['title']) . ".";
+    $stmt = $db->prepare("INSERT INTO purchases (user_id, game_id) VALUES (?, ?)");
+    $stmt->execute([$user_id, $game_id]);
+
+    $_SESSION['purchase_message'] = "Purchase successful! You now own " . $game['title'] . ".";
+
+    header("Location: store.php");
+    exit;
 } catch (PDOException $e) {
     if($e->getCode() === '23000'){
         header("Location: library.php");

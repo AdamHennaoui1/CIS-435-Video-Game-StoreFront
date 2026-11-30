@@ -26,6 +26,15 @@ $games = $db->query("SELECT * FROM games")->fetchAll(PDO::FETCH_ASSOC);
 <body>
 <?php include 'header.php'; ?>
 
+<!-- Purchase success message -->
+<?php if (isset($_SESSION['purchase_message'])): ?>
+    <p class="purchase-message">
+        <?php echo htmlspecialchars($_SESSION['purchase_message']); ?>
+    </p>
+
+    <?php unset($_SESSION['purchase_message']); ?>
+<?php endif; ?>
+
 <!-- Store welcome section -->
 <section class="welcome">
     <div class="welcome-message">
