@@ -22,16 +22,20 @@ if (!$game) {
 $user_id = $_SESSION['user_id'];
 $stmt = $db->prepare("SELECT * FROM purchases WHERE user_id = ? AND game_id = ?");
 $stmt->execute([$user_id, $game_id]);
-if ($stmt->rowCount() > 0) {
-    die("You already own this game.");
+if ($stmt->fetch()) {
+    header("Location: library.php");
+    exit;
 }
 try {
 $stmt = $db->prepare("INSERT INTO purchases (user_id, game_id) VALUES (?, ?)");
  ($stmt->execute([$user_id, $game_id]));
     echo "Purchase successful! You now own " . htmlspecialchars($game['title']) . ".";
 } catch (PDOException $e) {
-    echo "There was an error processing your purchase. Please try again.";
+    if($e->getCode() === '23000'){
+        header("Location: library.php");
+        exit;
+    }
+    die("There was an error processing your purchase. Please try again.");
 }
-
 
 ?>
