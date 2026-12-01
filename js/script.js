@@ -8,6 +8,11 @@ function searchGames() {
     games.forEach(function(game) {
         let name = game.querySelector("h3").textContent.toLowerCase();
 
+        // Allow GTA searches
+        if (name.includes("grand theft auto")) {
+            name += " gta";
+        }
+
         if (name.includes(search)) {
             game.style.display = "";
         } else {

@@ -768,3 +768,19 @@ footer {
         font-size: 30px;
     }
 }
+
+/* Purchase success message */
+.purchase-message {
+    background-color: var(--dark-purple);
+    color: var(--turqouise);
+    text-align: center;
+    padding: 15px;
+    font-size: 16px;
+}
+
+/* Owned games button */
+.purchase-btn:disabled {
+    background-color: var(--gray);
+    color: var(--black);
+    cursor: not-allowed;
+}
