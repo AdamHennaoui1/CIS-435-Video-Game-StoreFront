@@ -1,18 +1,22 @@
+
 <?php
 session_start();
 
+// Connect to our database
 require_once 'database/connection.php';
-
-// Make sure the user is logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: index.php");
-    exit;
-}
 
 // Get all games from the database
 $games = $db->query("SELECT * FROM games")->fetchAll(PDO::FETCH_ASSOC);
-?>
 
+// Get the games this user already owns
+$owned_games = [];
+
+if (isset($_SESSION['user_id'])) {
+    $stmt = $db->prepare("SELECT game_id FROM purchases WHERE user_id = ?");
+    $stmt->execute([$_SESSION['user_id']]);
+    $owned_games = $stmt->fetchAll(PDO::FETCH_COLUMN);
+}
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -24,6 +28,8 @@ $games = $db->query("SELECT * FROM games")->fetchAll(PDO::FETCH_ASSOC);
 </head>
 
 <body>
+
+<!-- Navigation bar -->
 <?php include 'header.php'; ?>
 
 <!-- Purchase success message -->
@@ -48,25 +54,45 @@ $games = $db->query("SELECT * FROM games")->fetchAll(PDO::FETCH_ASSOC);
     <h2>Available Games</h2>
 
     <!-- Search bar -->
-<input type="text" id="searchInput"
-       placeholder="Search games..."
-       oninput="searchGames()">
+    <input type="text" id="searchInput"
+           placeholder="Search games..."
+           oninput="searchGames()">
 
     <div class="game-container">
+
         <!-- Display games from the database -->
-<?php foreach ($games as $game): ?>
-    <div class="game-card">
-        <h3><?php echo htmlspecialchars($game['title']); ?></h3>
-        <p>Genre: <?php echo htmlspecialchars($game['genre']); ?></p>
-        <p>Platform: <?php echo htmlspecialchars($game['platform']); ?></p>
-        <p>Price: $<?php echo number_format($game['price'], 2); ?></p>
-<!-- Buy Button -->
-<form action="purchase.php" method="POST">
-    <input type="hidden" name="game_id" value="<?php echo $game['id']; ?>">
-    <button class="purchase-btn" type="submit">Buy</button>
-</form>
-    </div>
-<?php endforeach; ?>
+        <?php foreach ($games as $game): ?>
+            <div class="game-card">
+
+                <h3><?php echo htmlspecialchars($game['title']); ?></h3>
+
+                <p>Genre: <?php echo htmlspecialchars($game['genre']); ?></p>
+
+                <p>Platform: <?php echo htmlspecialchars($game['platform']); ?></p>
+
+                <p>Price: $<?php echo number_format($game['price'], 2); ?></p>
+
+                <!-- Buy or Owned button -->
+                <?php if (in_array($game['id'], $owned_games)): ?>
+
+                    <button class="purchase-btn" disabled>Owned</button>
+
+                <?php else: ?>
+
+                    <form action="purchase.php" method="POST"
+                          onsubmit="return confirmPurchase()">
+
+                        <input type="hidden" name="game_id"
+                               value="<?php echo (int)$game['id']; ?>">
+
+                        <button class="purchase-btn" type="submit">Buy</button>
+
+                    </form>
+
+                <?php endif; ?>
+
+            </div>
+        <?php endforeach; ?>
 
     </div>
 </section>
