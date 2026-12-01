@@ -2,10 +2,6 @@
 
 <?php
 session_start();
-if (isset($_SESSION['user_id'])) {
-    header("Location: profile.php");
-    exit;
-}
 require_once 'database/connection.php';
 
 $error = "";
