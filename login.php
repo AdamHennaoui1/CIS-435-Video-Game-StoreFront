@@ -1,5 +1,3 @@
-
-
 <?php
 session_start();
 require_once 'database/connection.php';
@@ -10,9 +8,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $username = trim($_POST['username'] ?? '');
     $password = $_POST['password'] ?? '';
 
-    $stmt = $db->prepare("SELECT * FROM users WHERE username = ?");
-    $stmt->execute([$username]);
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
+    if ($username === "" || $password === "") {
+        $error = "Please fill in all fields.";
+    } else {
+        try {
+            $stmt = $db->prepare("SELECT * FROM users WHERE username = ?");
+            $stmt->execute([$username]);
+            $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
     if ($user && password_verify($password, $user['password'])) {
 
@@ -26,6 +28,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } else {
         $error = "Incorrect username or password.";
+    }
+} catch (PDOException $e) {
+    error_log($e->getMessage());
+    $error = "Login failed. Please try again.";
+}
     }
 }
 ?>

@@ -33,11 +33,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $hashed_password
             ]);
 
-            header("Location: login.php");
+            header("Location: profile.php");
             exit;
 
-        } catch (PDOException $e) {
-            $error = "Username or email is already registered.";
+                } catch (PDOException $e) {
+            $databaseError = $e->errorInfo[2] ?? '';
+
+            if (
+                str_contains($databaseError, 'UNIQUE constraint failed: users.username') ||
+                str_contains($databaseError, 'UNIQUE constraint failed: users.email')
+            ) {
+                $error = "Username or email is already registered.";
+            } else {
+                error_log($e->getMessage());
+                $error = "Registration failed. Please try again.";
+            }
         }
     }
 }
