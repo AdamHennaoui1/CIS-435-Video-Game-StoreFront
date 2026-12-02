@@ -450,7 +450,7 @@ footer {
 /* Game grid layout */
 .game-container {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
 }
 
@@ -484,7 +484,7 @@ footer {
 }
 
 /* Game store phone layout */
-@media (max-width: 600px) {
+@media (max-width: 500px) {
     .game-container {
         grid-template-columns: 1fr;
     }
@@ -783,4 +783,13 @@ footer {
     background-color: var(--gray);
     color: var(--black);
     cursor: not-allowed;
+}
+/* Game card image styling */
+.game-card img {
+    width: 90%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
 }

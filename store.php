@@ -5,6 +5,17 @@ session_start();
 // Connect to our database
 require_once 'database/connection.php';
 
+function gameImage($title, $platform) {
+    $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', $title . ' ' . $platform), '-'));
+   foreach (['png', 'jpg', 'jpeg', 'webp'] as $ext) {
+        $path = "images/games/$slug.$ext";
+        if (file_exists($path)) {
+            return $path;
+        }
+    }
+    return file_exists($path) ? $path : "images/games/placeholder.png";
+}
+
 // Get all games from the database
 $games = $db->query("SELECT * FROM games")->fetchAll(PDO::FETCH_ASSOC);
 
@@ -63,6 +74,9 @@ if (isset($_SESSION['user_id'])) {
         <!-- Display games from the database -->
         <?php foreach ($games as $game): ?>
             <div class="game-card">
+    <img src="<?php echo htmlspecialchars(gameImage($game['title'], $game['platform'])); ?>"
+         alt="<?php echo htmlspecialchars($game['title']); ?> cover"
+         loading="lazy">
 
                 <h3><?php echo htmlspecialchars($game['title']); ?></h3>
 
@@ -99,7 +113,8 @@ if (isset($_SESSION['user_id'])) {
 
 <!-- Footer -->
 <footer>
-    <p>&copy; 2026 Game Garage. All rights reserved.</p>
+    <p>&copy; 2026 Game Garage. All rights reserved. </p>
+    <p> Game titles and images are property of their respective owners and are used for educational purposes only.</p>
 </footer>
 
 <!-- Link JavaScript file -->

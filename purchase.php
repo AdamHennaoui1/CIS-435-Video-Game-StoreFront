@@ -44,7 +44,9 @@ try {
 }
 
 catch (PDOException $e) {
-    if($e->getCode() === '23000'){
+    $databaseError = $e->errorInfo[2] ?? '';
+
+    if (str_contains($databaseError, 'UNIQUE constraint failed: purchases.user_id, purchases.game_id')) {
         header("Location: library.php");
         exit;
     }
