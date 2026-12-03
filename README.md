@@ -16,4 +16,8 @@ This project primarily uses HTML for web formatting, CSS for webpage design, Jav
 
 CIS450 Final Project - Group 16
 
-Group Eval - https://1drv.ms/w/c/0118fd85d626734e/IQAKyWEm_9yQQ68me7-E8v2nATulCPX61hMvUw8PGviOIVM?e=rA5bQa
+Group Eval/Zeinab - https://1drv.ms/w/c/0118fd85d626734e/IQAKyWEm_9yQQ68me7-E8v2nATulCPX61hMvUw8PGviOIVM?e=rA5bQa
+
+Group Eval/Adam - https://1drv.ms/w/c/bd2327a501cfcf8e/IQBdRONKlYMWTrktzcnpSm1bAXiG_VaKI2LXdV7izVDs8NA?e=8Iwp3k
+
+
